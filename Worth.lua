@@ -234,6 +234,7 @@ function SD.BestGain(id, link, weights, power, allowed)
     local slots = Gear.SlotsFor(id)
     if not slots or Gear.Wearing(id, slots) then return nil end
     local twoHand = Gear.IsTwoHand(id)
+    if twoHand and not SD.TwoHanders() then return nil end
     local main = Who.EquippedID(MAIN_HAND)
     local wornTwoHand = main ~= nil and Gear.IsTwoHand(main)
     local dualWield = Who.CanDualWield()

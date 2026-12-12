@@ -216,6 +216,14 @@ function SD.ActiveSpec()
     return mine[1] and mine[1].key
 end
 
+-- Specs that tank with a shield skip two-handers: on raw stats one can beat weapon and shield together.
+local SHIELD_TANKS = { ["protection-warrior"] = true, ["protection-paladin"] = true }
+
+-- Whether the spec you shop for is shown two-handers.
+function SD.TwoHanders()
+    return not SHIELD_TANKS[SD.ActiveSpec()]
+end
+
 function SD.SpecName(key)
     local spec = byKey[key or SD.ActiveSpec()]
     return spec and spec.name or "?"

@@ -260,7 +260,8 @@ local function Plan(weights, power)
             and (lowerArmor or not entry.lowerArmor) and (maxPrice == 0 or entry.minPrice <= maxPrice) then
             -- Every suffix item in a slot you show gets searched; the best possible suffix only sets the order.
             local shown = false
-            for _, slot in ipairs(Gear.SlotsFor(entry.id) or {}) do
+            local twoHandersOff = not SD.TwoHanders()
+            for _, slot in ipairs((twoHandersOff and Gear.IsTwoHand(entry.id)) and {} or Gear.SlotsFor(entry.id) or {}) do
                 if SD.SlotAllowed(slot) then shown = true end
             end
             if shown then

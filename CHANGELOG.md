@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3
+
+### Changed
+- Protection warriors and paladins no longer get two-handers suggested: on raw stats one could beat weapon
+  and shield together.
+
 ## 0.5.2
 
 ### Fixed
