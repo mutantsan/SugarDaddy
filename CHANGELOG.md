@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 ### Changed
 - Stat enchants on your gear count in the comparison: a new item has to beat your current one with its enchant.
