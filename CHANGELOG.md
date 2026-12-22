@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Stat enchants on your gear count in the comparison: a new item has to beat your current one with its enchant.
+  Procs (Crusader), weapon damage, health, mana and resistances don't count.
+
 ## 0.5.3
 
 ### Changed

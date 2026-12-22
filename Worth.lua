@@ -46,7 +46,7 @@ SD.On("PLAYER_EQUIPMENT_CHANGED", SD.Forget)
 SD.On("BAG_UPDATE_DELAYED", function() partners = nil end)
 Who.OnChanged(function() lastPower = nil end)
 
--- The item's stats, or nil while its data loads (it is asked for).
+-- The item's stats, its enchant's included, or nil while its data loads (it is asked for).
 -- Scaling gear (modifier 28 in the link) gets its stats from the level written in the link, and the auction house
 -- writes the viewer's level there. Weigh every link at the level of whom you shop for: a listing seen from a
 -- level 1 bank character would otherwise come out with level 1 stats.
@@ -72,6 +72,7 @@ function SD.Stats(item)
     local link = type(item) == "number" and ("item:" .. item) or item
     if level and level > 0 then link = AtLevel(link, level) end
     stats = GetItemStats(link) or {}
+    if type(item) == "string" then SD.AddEnchant(link, stats) end
     statsOf[cacheKey] = stats
     return stats
 end
